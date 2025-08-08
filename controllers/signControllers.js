@@ -7,6 +7,11 @@ const sign=async(req,res)=>{
 
    const {full_name,email_address,password,confirm_password}=req.body
 
+   const existingUser = await signModel.findOne({ email_address });
+   if (existingUser) {
+    return res.status(400).json({ success: false, message: "User already exists" });
+   }
+
    const Newuser=  new signModel({
     full_name ,
     email_address,

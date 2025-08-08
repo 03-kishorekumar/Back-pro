@@ -8,7 +8,8 @@ const signschema = new mongoose.Schema({
     },
     email_address: {
         type: String,
-        required: true
+        required: true,
+        unique: true
     },
     password: {
         type: String,
